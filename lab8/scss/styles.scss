@@ -1,0 +1,87 @@
+@use "sass:map";
+$primary-color: #302d85;
+$secondary-color: #0079ad;
+$text-color: #333;
+$font-nav: 18px;
+$font-card: 17px;
+$font-brand: 23px;
+$breakpoints: (mobile: 576px, tablet: 768px, desktop: 1024px);
+@mixin respond-to($breakpoint) {
+  @if map.has-key($breakpoints, $breakpoint) {
+    @media (min-width: map.get($breakpoints, $breakpoint)) { @content; }
+  }
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;color:$text-color;background:white}
+a{color:$secondary-color;text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{width:min(1140px,calc(100% - 32px));margin:auto}
+.mast{background:#f3f3f3;padding-bottom:10px}
+.brand{display:flex;align-items:center;background:white;gap:36px;min-height:130px}
+.brand img{width:162px;height:130px;object-fit:cover}
+.brand-name{font-size:$font-brand;letter-spacing:1px;line-height:1.35;color:white}
+.brand-name span{background:$primary-color}
+.tools{margin-left:auto;padding:10px 34px 10px 0;text-align:right}
+.tools form{display:flex;margin-top:25px}
+.tools input:not([type=hidden]){width:230px;padding:8px;border:1px solid #ccc;min-width:0}
+.tools button{background:#337ab7;color:white;border:0;padding:0 14px;cursor:pointer}
+nav{background:#e1e1e1}
+.nav{display:flex;flex-wrap:wrap;justify-content:center}
+.nav { a{color:$text-color;padding:14px 13px;font-size:$font-nav;transition:background .2s;&:hover{background:white}
+}
+ }
+#hero_container{display:flex;align-items:flex-end;justify-content:center;min-height:clamp(340px,32vw,600px);background:linear-gradient(to bottom,transparent 25%,$primary-color 100%),url(../images/hero.jpg) center top/cover no-repeat;padding:40px 20px 65px}
+h1{font-size:clamp(25px,2.7vw,48px);font-weight:500;color:white;text-align:center;max-width:1150px;margin:0;animation:appear .7s ease-out}
+.quick{display:grid;grid-template-columns:1fr;background:$primary-color}
+.quick a{display:flex;justify-content:center;align-items:center;text-align:center;color:white;padding:34px 12px;font-size:20px;transition:background .2s}
+.quick a:nth-child(even){background:#25236d}
+.quick a:hover{background:#4141a0}
+main{padding:32px 0 75px}
+h2{text-align:center;font-weight:400;font-size:27px;margin:0 0 28px}
+h2 a{border-bottom:2px solid $secondary-color}
+.news-grid{display:grid;grid-template-columns:1fr;gap:30px;align-items:start}
+.news-card{background:#f3f3f3;transition:transform .25s,box-shadow .25s;animation:appear .55s ease both}
+.news-card:hover{transform:translateY(-4px);box-shadow:0 5px 14px #0002}
+.news-card img{display:block;width:100%;aspect-ratio:225/128;object-fit:cover}
+.news-body{padding:0 15px 15px}
+.news-body time{display:table;position:relative;margin-top:-12px;background:#777;color:white;padding:5px 7px;font-size:12px;letter-spacing:.5px}
+.news-body h3{font-size:$font-card;line-height:1.2;color:$secondary-color;margin:17px 0 0}
+footer{background:#f5f5f5;border-top:1px solid #ddd;padding:30px 0}
+.foot{display:flex;justify-content:space-between;gap:24px}
+.foot h3{font-weight:400}
+@keyframes appear{from{opacity:0;transform:translateY(8px)}
+to{opacity:1;transform:translateY(0)}
+}
+
+.brand{flex-direction:column;gap:12px;padding:12px;text-align:center}
+.tools{margin:0;padding:0}
+.tools form{margin-top:10px}
+.nav a{font-size:15px;padding:8px}
+.foot{flex-direction:column}
+#hero_container{min-height:320px;padding-bottom:30px}
+.quick a{padding:18px}
+
+@include respond-to(mobile){.news-grid,.quick{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+
+@include respond-to(tablet){.brand{flex-direction:row;gap:15px;padding:0;text-align:left}
+.tools{margin-left:auto;padding:10px 12px 10px 0}
+.tools form{margin-top:25px}
+.brand-name{font-size:$font-card}
+.tools input:not([type=hidden]){width:120px}
+.nav a{font-size:$font-nav;padding:14px 13px}
+.foot{flex-direction:row}
+#hero_container{min-height:clamp(340px,32vw,600px);padding-bottom:65px}
+.quick a{padding:34px 12px}
+}
+
+@include respond-to(desktop){.news-grid,.quick{grid-template-columns:repeat(4,minmax(0,1fr))}
+.brand{gap:36px}
+.tools{padding-right:34px}
+.brand-name{font-size:$font-brand}
+.tools input:not([type=hidden]){width:230px}
+}
+
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}
+}
+
